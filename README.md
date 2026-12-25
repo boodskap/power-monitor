@@ -17,7 +17,7 @@ A small battery monitor that shows what drives your electricity bill. A light se
 - **The whole house, as the meter counts it.** Every flash of the meter's light is a fixed amount of energy. There is no contact with the mains.
 - **Three circuits.** Each clamp gives an estimate of the power and the energy of one circuit. See [How accurate it is](#how-accurate-it-is).
 - **Long battery life, and easy to charge.** It should run for about a year. The battery pack snaps out and charges from any USB-C cable and charger, without touching the clamps or the meter board.
-- **Two ways to report.** It uses the [LoRa Receiver](https://github.com/boodskap/lora-receiver), which can pass its reports on to Boodskap, or a LoRaWAN gateway. You can switch later without opening it.
+- **Two ways to report.** It uses the [LoRa Receiver](https://github.com/boodskap/lora-receiver), which can pass its reports on to [Boodskap](https://boodskap.io), an IoT platform, or a LoRaWAN gateway. You can switch later without opening it.
 
 There is no solar panel. Meter boards are mostly indoors or shaded, and there a small panel cannot keep up.
 
