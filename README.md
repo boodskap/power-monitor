@@ -34,7 +34,7 @@ flowchart LR
 
 ## Contents
 
-[How it fits together](#how-it-fits-together) · [Mains safety](#mains-safety) · [Accuracy](#how-accurate-it-is) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly-and-mounting) · [Setting it up](#setting-it-up) · [Battery](#battery) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits](#limits-and-cautions)
+[How it fits together](#how-it-fits-together) · [Mains safety](#mains-safety) · [Accuracy](#how-accurate-it-is) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly-and-mounting) · [Setting it up](#setting-it-up) · [Battery](#battery) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits](#limits-and-cautions)
 
 ## How it fits together
 
@@ -95,11 +95,12 @@ Prices were on the shops' pages in December 2026, with GST and without delivery.
 | Perforated board, 34 × 28 mm | 1 | 40 est. |
 | Shielded two-core cable, 4 mm | 2 m | 60 est. |
 | Screws M2.5 × 8: 4 countersunk in **nylon** for the lid, 5 pan head | 9 | 60 est. |
+| Wall screws with plugs: 2 pan head of 4 mm, and 2 countersunk of 3.5 mm with a head of up to 7 mm | 4 | 20 est. |
 | Foam tape, black double-sided tape, wire, heat-shrink, 2 cable ties | | 30 est. |
-| PETG filament | 79 g | 80 est. |
+| PETG filament | 80 g | 80 est. |
 | **Total** | | **about 3,700** |
 
-An electrician's visit is extra. Without the three clamps, the converter and their small parts, a monitor for the whole house only costs about ₹2,400.
+An electrician's visit is extra, and so is the optional [circuit board](#circuit-board), which replaces the perforated board and the loose parts. Without the three clamps, the converter and their small parts, a monitor for the whole house only costs about ₹2,400.
 
 **Measure the contacts and the charger board before you print.** The shops do not state their sizes. If yours differ, change `contact_l` and `contact_w` in the case, or `board_l` in the pack shell in [`hardware/source`](hardware/source), or edit the [STEP files](hardware/step).
 
@@ -115,7 +116,9 @@ Print one of each, in PETG or ASA, with 0.2 mm layers and 4 walls. The files lie
 | [`cable_bar.stl`](hardware/stl/cable_bar.stl) | Clamps the four cables | 100% |
 | [`meter_head.stl`](hardware/stl/meter_head.stl), [`meter_cap.stl`](hardware/stl/meter_cap.stl) | Holds the light sensor on the meter. Print these in **black** | 100% |
 
-If you printed the pack or the case before 25 December 2026, 23:00 India time, print `pack_shell`, `pack_cover` and `case` again. The pack had no holes for its cover's screws, and its latch was weak against a pull.
+If you printed the pack or the case before 26 December 2026, print `pack_shell`, `pack_cover` and `case` again. The older pack had weak or missing holes for its cover's screws and a latch that might not let go, and the older case had only two wall screws and a thin floor under them.
+
+In a simulation in PETG at 40 °C, the wall-mounted case took 8.8 times a pull of 20 N on its lid. That is an estimate for one good print, and not a test of a real one. Drops, wall plugs and wear were not covered.
 
 STEP files for other CAD programs are in [`hardware/step`](hardware/step), and the design's source is in [`hardware/source`](hardware/source).
 
@@ -140,6 +143,8 @@ Also as [a PDF](docs/wiring_diagram.pdf) for printing.
 
 ### Cut the D0 pin before you join the boards
 
+This is for hand wiring only. With the [circuit board](#circuit-board), leave the pin whole.
+
 The Wio-SX1262 radio board has a 10 kΩ resistor from D0 to 3V3, and a small button from D0 to GND. If the XIAO's D0 pin plugs into it, the meter's flashes have to be about 20 times brighter to be seen, and most of them are missed.
 
 1. **Before the two boards are joined,** cut the XIAO's D0 pin flush with its black strip, so that it cannot enter the radio board. D0 is the first pin on the left with the USB socket at the top. If the pin strip is not soldered yet, pull that one pin out of it instead.
@@ -153,6 +158,42 @@ The button on the radio board then does nothing, which is fine.
 Cut the 3.5 mm plugs off the clamps' leads, so that no metal can be touched outside the case. Before you cut, find the two signal wires with a meter: they go to the plug's tip and sleeve, and measure tens of ohms between them.
 
 Use shielded two-core cable for the light sensor, up to about 2 m, with the shield to GND at the monitor. The radio uses D1 to D5 and D8 to D10. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
+
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the hand wiring above. The radio boards and the converter are the same bought ones, and the program does not change. The pictures of the radio boards are simplified, and the converter is left out: it goes on the row of ten pins.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+**Differences from the hand wiring.** A transistor protects the XIAO against a reversed battery. The XIAO and the LoRa board lie side by side, and D0 is not joined to the LoRa board, so **the D0 pin stays whole**. No mains voltage comes onto the board.
+
+**Ordering.** Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, and in [`fabrication`](hardware/pcb/fabrication) the Gerber files, parts list, placement file, schematic and assembly drawing. Order 2 layers, 1.6 mm, with a lead-free finish. The shop's part numbers are left empty, because we could not check them. Look at the maker's preview for each part's direction.
+
+**Measure first.** The height of the radio kit's sockets, the thickness of its boards and the length of its pins are our estimates. The converter must be no larger than 28 × 18 mm, with ten pins in one row in this order: V, G, SCL, SDA, ADDR, ALRT, A0, A1, A2, A3.
+
+| Socket | What goes in |
+|---|---|
+| J1, JST PH, 2 pins | The lead from the case's battery contacts. The board shows + and − |
+| J2, screw terminals | CLAMP 1, 2 and 3: two screws each, either way round. LIGHT: C is the light sensor's collector, E its emitter and the cable's shield |
+| U3, ten pins | The ADS1115 converter |
+
+**Putting it together.** These steps replace step 3 [below](#assembly-and-mounting), and the lead with a plug for J1 replaces the wires to the XIAO in step 2.
+
+1. Solder the small parts, or have the board maker do it. Then solder the terminals and the battery socket.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on with these wires through the two inner holes, plus to plus. Check that they touch nothing else, solder the 14 pins and the two wires, and cut them short.
+3. Solder two 1 × 7 pin rows for the LoRa board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Solder the converter onto its ten pins with its parts up, lying toward the battery plug's side and over the small resistors. Its V pin goes to the end marked V, and A3 to the end marked A3.
+5. Cut every pin under the board to 2 mm or less. Before any power, check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+6. Power it from USB only and load the program, with no clamp on a mains wire. Then take USB off.
+7. Screw the board onto its three posts in the case with **M2 × 5 mm screws**. Longer ones can come through the floor. A fourth post without a hole holds the board up under the terminals.
+8. Check plus and minus of the battery lead with a meter, and only then plug it into J1.
+
+The next step toward a product is one board with its own certified radio module.
 
 ## Loading the firmware
 
@@ -174,14 +215,14 @@ The receiver must run the program of 25 December 2026 or later, which knows this
 
 1. **Pack.** Solder the cell to the charger board's B+ and B−, one wire at a time, and OUT+ and OUT− to the flat half of the contacts. Fix the cell in the shell with one strip of thin foam tape, so that it has room to swell a little with age. The charger board's socket goes in its opening.
 2. **Contacts.** Solder the spring half to the XIAO's BAT+ and BAT− pads. Check with a meter that plus meets plus, and that the magnets attract. Only then glue the spring half into the case's tower, let the other half find its place on it, and glue that into the pack cover. Close the pack with three pan head screws.
-3. **Clamp board.** First [cut the D0 pin](#cut-the-d0-pin-before-you-join-the-boards) and only then join the XIAO and the radio board. Solder the converter, the terminals and the small parts to the perforated board, following the [wiring](#wiring). Tape it onto its two rails with the terminals toward the cable holes, and tape the radio stack beside it. The antenna lies flat along the wall, away from the cables.
+3. **Clamp board**, if you wire by hand. First [cut the D0 pin](#cut-the-d0-pin-before-you-join-the-boards) and only then join the XIAO and the radio board. Solder the converter, the terminals and the small parts to the perforated board, following the [wiring](#wiring). Fix it to the floor with foam tape at least 3 mm thick, so that no solder joint touches the plastic, with the terminals toward the cable holes. Tape the radio stack beside it. Keep the two countersunk wall holes free. The antenna lies flat along the wall, away from the cables.
 4. **Meter light sensor.** Put the TEPT5700 into the black head from behind until its collar stops. Solder the cable, cover each leg with heat-shrink, and put a tight cable tie on the cable inside the head. Close it with the cap and a drop of glue.
 5. **Cables.** Lead clamps 1, 2 and 3 and the light sensor (M) through their holes, and screw the wires into the terminals. Lay the cables in the grooves and screw the bar down until they cannot be pulled. Cables much thinner than 4 mm need a turn of tape there.
 6. **Try everything on the table,** with the light sensor in front of a small blinking LED and the clamps on nothing. A bright torch proves little, because it is seen even when a meter's weak light is not. Leave the lid off for step 8.
 
 **At the meter board**
 
-7. **The monitor goes on the wall beside the distribution board,** never inside it. Use strong double-sided tape, or two flat screws of up to 4 mm behind the pack. Wires often run in the wall just there, so let the electrician choose the place before anybody drills.
+7. **The monitor goes on the wall beside the distribution board,** never inside it. Use all four screws: the two pan head ones behind the pack, and the two countersunk ones at the ends of the electronics bay, where the board leaves room for a screwdriver. In a simulation, a pull on the lid could crack the floor when only the two behind the pack held it. Wires often run in the wall just there, so let the electrician choose the place before anybody drills.
 8. **Light sensor.** Stick the head on the meter's window with a ring of black tape, with its hole over the kWh light. For three minutes after you put the pack in, the green light on the XIAO copies the meter's light, so you can see that it is well placed. Do the first half of the [flash test](#does-it-count-every-flash) now. Then close the lid with the four **nylon** screws, so that no metal can be touched. It stays closed from here on.
 9. **Clamps: the electrician's job.** Read [Mains safety](#mains-safety). Each clamp closes around **one** insulated wire, the live wire of its circuit. Around both live and neutral it reads nothing. Clamp 1 is the 60 A one. It must click shut fully.
 
@@ -210,7 +251,7 @@ Do this once after the build. Whenever the head has been moved later, do the sec
 1. **Right away,** while the lid is off and before the clamps are on any wire. Take the pack out and put it back. For the next three minutes, the green light inside must blink with every flash of the meter. Compare 20 flashes in a row, in daylight and with the room's lights on. Switch something on if the meter flashes too slowly.
 2. **After a day.** Write down the meter's kWh reading and the monitor's `energy_kwh` at the same moment, just after a report. Do it again a day later, or after 5 kWh or more. Both must have grown by the same amount, within about 2%. Leave the pack in meanwhile.
 
-If the monitor counted **less**, flashes are missed: move the head until its hole sits right on the light, tape out the daylight, and check that the [D0 pin is cut](#cut-the-d0-pin-before-you-join-the-boards). If it is out by the **same factor** every time, such as half or double, `pulses_per_kwh` is wrong. If it counted **more** by an uneven amount, other light gets in.
+If the monitor counted **less**, flashes are missed: move the head until its hole sits right on the light, tape out the daylight, and with hand wiring, check that the [D0 pin is cut](#cut-the-d0-pin-before-you-join-the-boards). If it is out by the **same factor** every time, such as half or double, `pulses_per_kwh` is wrong. If it counted **more** by an uneven amount, other light gets in.
 
 ### Tuning a clamp
 
@@ -234,7 +275,7 @@ The monitor should draw about 2.3 mAh a day with the home receiver. That is work
 | Clamps, every 20 seconds | 0.7 |
 | Sleeping, and waiting for flashes | 0.7 |
 
-This assumes that the D0 pin is cut. If it is not, a meter light that stays lit costs another 8 mAh a day, and the pack lasts only months.
+This assumes that the D0 pin is cut, or that you use the circuit board. If it is not, a meter light that stays lit costs another 8 mAh a day, and the pack lasts only months.
 
 Below 3.55 V it reports once an hour and says that the battery is low. While the pack is out, nothing is counted. The totals are kept in flash every 4 hours, and every hour when the battery is low, so taking the pack out also loses what came after the last time. Your meter still knows the true total.
 
@@ -276,7 +317,7 @@ The sensor keeps within 30 seconds of sending a day, which is The Things Network
 |---|---|
 | [`firmware/power_monitor`](firmware/power_monitor) | The program. `power_monitor.ino`, `clamps.h`, `meter_light.h` and `power_math.h` are about power. `sensor_node.h` and `sensor_link.h` are shared with our other sensors and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, the source of the 3D design, and in `source/in_use` the scene for the cutaway picture |
+| [`hardware`](hardware) | STL, 3MF and STEP files, the circuit board in `pcb/`, the source of the 3D design, and in `source/in_use` the scene for the cutaway picture |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
