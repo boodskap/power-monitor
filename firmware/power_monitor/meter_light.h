@@ -1,5 +1,7 @@
 // Counts the flashes of the electricity meter's LED. A phototransistor pulls D0 down when it is
 // lit. The chip's low-power comparator watches D0 while everything else sleeps.
+// The XIAO's D0 pin must not enter the Wio-SX1262 board, which has 10 kOhm from D0 to 3V3: the
+// light would have to be about 20 times brighter. See "Cut the D0 pin" in README.md.
 #pragma once
 #include <Arduino.h>
 

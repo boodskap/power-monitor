@@ -132,9 +132,21 @@ Also as [a PDF](docs/wiring_diagram.pdf) for printing.
 | Midpoint | GND, through the other 470 kΩ, with the 10 µF ceramic capacitor beside it |
 | Midpoint | ADS1115 A3, and one screw of each clamp terminal |
 | Other screw of clamp 1, 2, 3 | ADS1115 A0, A1, A2, each through 1 kΩ |
-| Light sensor, collector | XIAO D0 |
+| Light sensor, collector | XIAO D0, **with its pin cut**, see below |
 | Light sensor, emitter | GND |
 | XIAO D0 | 3V3, through 220 kΩ, and GND, through 47 nF |
+
+### Cut the D0 pin before you join the boards
+
+The Wio-SX1262 radio board has a 10 kΩ resistor from D0 to 3V3, and a small button from D0 to GND. If the XIAO's D0 pin plugs into it, the meter's flashes have to be about 20 times brighter to be seen, and most of them are missed.
+
+1. **Before the two boards are joined,** cut the XIAO's D0 pin flush with its black strip, so that it cannot enter the radio board. D0 is the first pin on the left with the USB socket at the top. If the pin strip is not soldered yet, pull that one pin out of it instead.
+2. Solder the wire for D0 to the XIAO itself.
+3. Join the boards. With no battery, no USB and nothing else on D0 yet, measure between D0 and 3V3. **If the meter shows about 10 kΩ, the pin still touches the radio board.**
+
+The button on the radio board then does nothing, which is fine.
+
+### Clamps and cables
 
 Cut the 3.5 mm plugs off the clamps' leads, so that no metal can be touched outside the case. Before you cut, find the two signal wires with a meter: they go to the plug's tip and sleeve, and measure tens of ohms between them.
 
@@ -160,15 +172,15 @@ The receiver must run the program of 25 December 2026 or later, which knows this
 
 1. **Pack.** Solder the cell to the charger board's B+ and B−, one wire at a time, and OUT+ and OUT− to the flat half of the contacts. Fix the cell in the shell with one strip of thin foam tape, so that it has room to swell a little with age. The charger board's socket goes in its opening.
 2. **Contacts.** Solder the spring half to the XIAO's BAT+ and BAT− pads. Check with a meter that plus meets plus, and that the magnets attract. Only then glue the spring half into the case's tower, let the other half find its place on it, and glue that into the pack cover. Close the pack with three pan head screws.
-3. **Clamp board.** Solder the converter, the terminals and the small parts to the perforated board, following the [wiring](#wiring). Tape it onto its two rails with the terminals toward the cable holes, and tape the radio stack beside it. The antenna lies flat along the wall, away from the cables.
+3. **Clamp board.** First [cut the D0 pin](#cut-the-d0-pin-before-you-join-the-boards) and only then join the XIAO and the radio board. Solder the converter, the terminals and the small parts to the perforated board, following the [wiring](#wiring). Tape it onto its two rails with the terminals toward the cable holes, and tape the radio stack beside it. The antenna lies flat along the wall, away from the cables.
 4. **Meter light sensor.** Put the TEPT5700 into the black head from behind until its collar stops. Solder the cable, cover each leg with heat-shrink, and put a tight cable tie on the cable inside the head. Close it with the cap and a drop of glue.
 5. **Cables.** Lead clamps 1, 2 and 3 and the light sensor (M) through their holes, and screw the wires into the terminals. Lay the cables in the grooves and screw the bar down until they cannot be pulled. Cables much thinner than 4 mm need a turn of tape there.
-6. **Try everything on the table,** with a torch flashing at the light sensor and the clamps on nothing. Leave the lid off for step 8.
+6. **Try everything on the table,** with the light sensor in front of a small blinking LED and the clamps on nothing. A bright torch proves little, because it is seen even when a meter's weak light is not. Leave the lid off for step 8.
 
 **At the meter board**
 
 7. **The monitor goes on the wall beside the distribution board,** never inside it. Use strong double-sided tape, or two flat screws of up to 4 mm behind the pack. Wires often run in the wall just there, so let the electrician choose the place before anybody drills.
-8. **Light sensor.** Stick the head on the meter's window with a ring of black tape, with its hole over the kWh light. For three minutes after you put the pack in, the green light on the XIAO copies the meter's light, so you can see that it is well placed. Then close the lid with the four **nylon** screws, so that no metal can be touched. It stays closed from here on.
+8. **Light sensor.** Stick the head on the meter's window with a ring of black tape, with its hole over the kWh light. For three minutes after you put the pack in, the green light on the XIAO copies the meter's light, so you can see that it is well placed. Do the first half of the [flash test](#does-it-count-every-flash) now. Then close the lid with the four **nylon** screws, so that no metal can be touched. It stays closed from here on.
 9. **Clamps: the electrician's job.** Read [Mains safety](#mains-safety). Each clamp closes around **one** insulated wire, the live wire of its circuit. Around both live and neutral it reads nothing. Clamp 1 is the 60 A one. It must click shut fully.
 
 ## Setting it up
@@ -188,6 +200,15 @@ The receiver must run the program of 25 December 2026 or later, which knows this
 | `battery_mv`, `battery_low` | Its battery |
 
 The energy numbers only count up. What you used in a day or a month is the difference between two of them. They start at 0 and not at your meter's reading. A clamp that is missing reads 0. If the converter board fails, the clamps' numbers are left out.
+
+### Does it count every flash?
+
+Do this once after the build. Whenever the head has been moved later, do the second half again.
+
+1. **Right away,** while the lid is off and before the clamps are on any wire. Take the pack out and put it back. For the next three minutes, the green light inside must blink with every flash of the meter. Compare 20 flashes in a row, in daylight and with the room's lights on. Switch something on if the meter flashes too slowly.
+2. **After a day.** Write down the meter's kWh reading and the monitor's `energy_kwh` at the same moment, just after a report. Do it again a day later, or after 5 kWh or more. Both must have grown by the same amount, within about 2%. Leave the pack in meanwhile.
+
+If the monitor counted **less**, flashes are missed: move the head until its hole sits right on the light, tape out the daylight, and check that the [D0 pin is cut](#cut-the-d0-pin-before-you-join-the-boards). If it is out by the **same factor** every time, such as half or double, `pulses_per_kwh` is wrong. If it counted **more** by an uneven amount, other light gets in.
 
 ### Tuning a clamp
 
@@ -210,6 +231,8 @@ The monitor should draw about 2.3 mAh a day with the home receiver. That is work
 | Reports, every 15 minutes | 0.8 |
 | Clamps, every 20 seconds | 0.7 |
 | Sleeping, and waiting for flashes | 0.7 |
+
+This assumes that the D0 pin is cut. If it is not, a meter light that stays lit costs another 8 mAh a day, and the pack lasts only months.
 
 Below 3.55 V it reports once an hour and says that the battery is low. While the pack is out, nothing is counted. The totals are kept in flash every 4 hours, and every hour when the battery is low, so taking the pack out also loses what came after the last time. Your meter still knows the true total.
 
