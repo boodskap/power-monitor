@@ -4,7 +4,7 @@ A small battery monitor that shows what drives your electricity bill. A light se
 
 ![Power monitor with its snap-out battery pack, three clamps and the meter's light sensor](docs/images/power_monitor.png)
 
-*The housing is 83 × 90 × 24 mm. [Turn it around in 3D and snap the pack out](https://claude.ai/artifact/XjqSaBbyUAKD3ff3uae1SE).*
+*The housing is 83 × 90 × 24 mm.*
 
 > [!CAUTION]
 > **Mains voltage can kill.** The clamps go inside the distribution board, so have a licensed electrician fit them, with the main switch off and tested. Read [Mains safety](#mains-safety) first. The light sensor on the meter needs none of this and is useful by itself.
@@ -91,7 +91,7 @@ Prices were on the shops' pages in December 2026, with GST and without delivery.
 
 An electrician's visit is extra. Without the three clamps, the converter and their small parts, a monitor for the whole house only costs about ₹2,400.
 
-**Measure the contacts and the charger board before you print.** The shops do not state their sizes. If yours differ, change `contact_l` and `contact_w` in the case, or `board_l` in the pack shell, in the [3D design](https://claude.ai/artifact/XjqSaBbyUAKD3ff3uae1SE).
+**Measure the contacts and the charger board before you print.** The shops do not state their sizes. If yours differ, change `contact_l` and `contact_w` in the case, or `board_l` in the pack shell in [`hardware/source`](hardware/source), or edit the [STEP files](hardware/step).
 
 ## Printing
 
