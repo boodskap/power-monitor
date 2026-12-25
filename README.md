@@ -4,7 +4,7 @@ A small battery monitor that shows what drives your electricity bill. A light se
 
 ![Power monitor with its snap-out battery pack, three clamps and the meter's light sensor](docs/images/power_monitor.png)
 
-*The housing is 83 × 90 × 24 mm.*
+*The housing is 84 × 90 × 24 mm.*
 
 > [!CAUTION]
 > **Mains voltage can kill.** The clamps go inside the distribution board, so have a licensed electrician fit them, with the main switch off and tested. Read [Mains safety](#mains-safety) first. The light sensor on the meter needs none of this and is useful by itself.
@@ -114,6 +114,8 @@ Print one of each, in PETG or ASA, with 0.2 mm layers and 4 walls. The files lie
 | [`pack_shell.stl`](hardware/stl/pack_shell.stl), [`pack_cover.stl`](hardware/stl/pack_cover.stl) | The battery pack. Print two pairs if you want a spare pack | 30%, 60% |
 | [`cable_bar.stl`](hardware/stl/cable_bar.stl) | Clamps the four cables | 100% |
 | [`meter_head.stl`](hardware/stl/meter_head.stl), [`meter_cap.stl`](hardware/stl/meter_cap.stl) | Holds the light sensor on the meter. Print these in **black** | 100% |
+
+If you printed the pack or the case before 25 December 2026, 23:00 India time, print `pack_shell`, `pack_cover` and `case` again. The pack had no holes for its cover's screws, and its latch was weak against a pull.
 
 STEP files for other CAD programs are in [`hardware/step`](hardware/step), and the design's source is in [`hardware/source`](hardware/source).
 
