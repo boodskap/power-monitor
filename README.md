@@ -88,7 +88,7 @@ Prices were on the shops' pages in December 2026, with GST and without delivery.
 | ADS1115 converter board ([Robocraze](https://robocraze.com/products/16-bit-i2c-4-channel-ads1115-module)) | 1 | 149 |
 | Vishay TEPT5700 light sensor, 5 mm ([Tanotis](https://www.tanotis.com/products/vishay-tept5700-phototransistor-570-nm-50-deg-100-mw-2-pins-t-1-3-4-5mm)) | 1 | 53 |
 | LiPo cell 103450, 3.7 V 1800 mAh, **with protection** ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 1 | 339 |
-| TP4056 charger board with USB-C and protection ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)) | 1 | 18 |
+| TP4056 charger board with USB-C and protection ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)). Or our own [board with a temperature sensor](https://github.com/boodskap/lora-receiver/tree/main/hardware/battery-pack-pcb), which stops charging when the cell is too hot or cold. Nobody has made or tested that one yet | 1 | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 1 pair | 149 |
 | 3.5 mm screw terminals, 2-way | 4 | 60 est. |
 | Resistors 2 × 470 kΩ, 1 × 220 kΩ, 3 × 1 kΩ. Capacitors 10 µF ceramic and 47 nF | 8 | 40 est. |
