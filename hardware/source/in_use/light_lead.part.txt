@@ -1,0 +1,6 @@
+partdown 3
+part "Light sensor cable" {
+  bought
+  mass 10 g
+  cable = tube(along: [[54 mm, -51.9 mm, 214 mm], [104 mm, -51.9 mm, 214 mm], [104 mm, -22 mm, 180 mm], [104 mm, -22 mm, 51 mm], [94 mm, -8 mm, 51 mm], [78 mm, -8 mm, 51 mm]], d: 3.6 mm, bend: 5 mm)
+}

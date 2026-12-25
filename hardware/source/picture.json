@@ -1,0 +1,5 @@
+{"model":"model.json","out":"out",
+ "looks":{"pack":"blue","cover":"blue","cell":"lipo","charger":"board","radio":"xiao_radio","clamp_board":"pcb","cable_bar":"teal","meter_head":"black","meter_cap":"black","clamps":"#2f6fb0"},
+ "exploded":{"rows":["lid","pack",["cell","charger"],"cover",["cable_bar"],["clamp_board","radio"],"case","meter_cap","meter_head","clamps"],
+  "shift":{"meter_cap":[-62,25,0],"meter_head":[-62,25,0],"clamps":[0,-97,0]},
+  "labels":{"lid":["Lid","printed, nylon screws"],"pack":["Pack shell","printed, with a latch"],"cell":["LiPo battery","1800 mAh, protected","r"],"charger":["Charger board","TP4056, USB-C"],"cover":["Pack cover","printed, holds the contacts"],"cable_bar":["Cable bar","printed, holds four cables"],"clamp_board":["Clamp board","ADS1115 and terminals"],"radio":["XIAO nRF52840 + LoRa","Wio-SX1262, 865 MHz"],"case":["Case","printed, goes on the wall"],"meter_cap":["Sensor cap","printed, black"],"meter_head":["Light sensor head","printed, for the TEPT5700"],"clamps":["Three clamps","SCT-013-060 and 2 × -030"]}}}

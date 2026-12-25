@@ -34,7 +34,17 @@ flowchart LR
 
 ## Contents
 
-[Mains safety](#mains-safety) · [Accuracy](#how-accurate-it-is) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly-and-mounting) · [Setting it up](#setting-it-up) · [Battery](#battery) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits](#limits-and-cautions)
+[How it fits together](#how-it-fits-together) · [Mains safety](#mains-safety) · [Accuracy](#how-accurate-it-is) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly-and-mounting) · [Setting it up](#setting-it-up) · [Battery](#battery) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits](#limits-and-cautions)
+
+## How it fits together
+
+![Cutaway of the monitor on a wall, with its light sensor on the electricity meter and its three clamps in the distribution board beside it](docs/images/cutaway.png)
+
+The distribution board is drawn open only to show the clamps. Opening it is an electrician's job, and its cover goes back on.
+
+![Exploded view of the power monitor with every part named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards, the clamps, the meter and the distribution board are simplified, and wires inside the case are left out.
 
 ## Mains safety
 
@@ -241,7 +251,7 @@ The sensor keeps within 30 seconds of sending a day, which is The Things Network
 |---|---|
 | [`firmware/power_monitor`](firmware/power_monitor) | The program. `power_monitor.ino`, `clamps.h`, `meter_light.h` and `power_math.h` are about power. `sensor_node.h` and `sensor_link.h` are shared with our other sensors and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D design |
+| [`hardware`](hardware) | STL, 3MF and STEP files, the source of the 3D design, and in `source/in_use` the scene for the cutaway picture |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

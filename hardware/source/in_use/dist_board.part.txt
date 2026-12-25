@@ -1,0 +1,11 @@
+partdown 3
+part "Distribution board" {
+  bought
+  mass 900 g
+  sketch plan on xz { outline = rect(203 mm, 226 mm, center: [214 mm, 113 mm], corner: 4 mm) }
+  body = extrude(plan, 74 mm)
+  sketch inside_plan on xz(2 mm) { inside = rect(199 mm, 222 mm, center: [214 mm, 113 mm], corner: 3 mm) }
+  inside = cut(inside_plan, depth: 80 mm, from: 0 - 80 mm)
+  sketch entry_plan on yz(105 mm) { entry = slot(from: [-8 mm, 55 mm], to: [-8 mm, 71 mm], width: 9 mm) }
+  entry = cut(entry_plan, depth: 14 mm, from: 0 - 14 mm)
+}

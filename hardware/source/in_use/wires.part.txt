@@ -1,0 +1,8 @@
+partdown 3
+part "Circuit wires" {
+  bought
+  mass 30 g
+  one = tube(along: [[175 mm, -36 mm, 90 mm], [175 mm, -36 mm, 245 mm]], d: 5 mm)
+  two = tube(along: [[235 mm, -36 mm, 90 mm], [235 mm, -36 mm, 245 mm]], d: 5 mm)
+  three = tube(along: [[295 mm, -36 mm, 90 mm], [295 mm, -36 mm, 245 mm]], d: 5 mm)
+}

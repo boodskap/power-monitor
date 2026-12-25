@@ -1,0 +1,6 @@
+{"model":"in_use.json","out":"out",
+ "looks":{"pack":"blue","cover":"blue","cell":"lipo","charger":"board","radio":"xiao_radio","clamp_board":"pcb","cable_bar":"teal","meter_head":"black","meter_cap":"black","clamps":"#2f6fb0","meter":"frame","window":"dark","dist_board":"steel","breakers":"connector","toggles":"dark","wires":"red","leads":"dark","light_lead":"black"},
+ "cutaway":{"cut":["case","lid","pack","cover"],"plane":{"axis":"y","at":-14.5,"remove":"-"},"view":[-0.22,-1,0.28],
+  "scene":[{"name":"wall","box":[350,8,290],"at":[156,4,118],"look":"wall"}],
+  "labels":{"meter":["Electricity meter","never opened","l"],"meter_head":["Light sensor","counts the meter's flashes","l"],"cell":["LiPo battery pack","snaps out to charge","l"],"radio":["XIAO + LoRa radio","sends the readings","l"],
+   "clamp_board":["Clamp board","measures the clamps","l"],"clamps":["Three clamps","around insulated wires","r"],"wires":["Circuit wires","live: electrician only","r"],"breakers":["Breakers","one for each circuit","r"],"dist_board":["Distribution board","cover off, for the picture","r"]}}}

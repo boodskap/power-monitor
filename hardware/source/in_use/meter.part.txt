@@ -1,0 +1,10 @@
+partdown 3
+part "Electricity meter" {
+  bought
+  mass 500 g
+  color "#e4e6e4"
+  // rough: outline only
+  sketch plan on xz { outline = rect(82 mm, 124 mm, center: [45 mm, 178 mm], corner: 5 mm) }
+  body = extrude(plan, 40 mm)
+  soft = chamfer(edges(body.end), 2 mm)
+}

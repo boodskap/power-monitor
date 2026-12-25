@@ -1,0 +1,7 @@
+partdown 3
+part "Meter window" {
+  bought
+  mass 5 g
+  sketch plan on xz(40 mm) { outline = rect(66 mm, 30 mm, center: [45 mm, 214 mm], corner: 2 mm) }
+  body = extrude(plan, 1 mm)
+}

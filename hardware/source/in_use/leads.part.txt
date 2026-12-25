@@ -1,0 +1,8 @@
+partdown 3
+part "Clamp leads" {
+  bought
+  mass 30 g
+  one = tube(along: [[130 mm, -36 mm, 186 mm], [121 mm, -36 mm, 186 mm], [121 mm, -36 mm, 86 mm], [121 mm, -8 mm, 69 mm], [78 mm, -8 mm, 69 mm]], d: 3.6 mm, bend: 4 mm)
+  two = tube(along: [[190 mm, -36 mm, 156 mm], [183 mm, -60 mm, 150 mm], [126 mm, -60 mm, 150 mm], [126 mm, -60 mm, 80 mm], [120 mm, -8 mm, 63 mm], [78 mm, -8 mm, 63 mm]], d: 3.6 mm, bend: 4 mm)
+  three = tube(along: [[250 mm, -36 mm, 126 mm], [243 mm, -60 mm, 120 mm], [131 mm, -60 mm, 120 mm], [131 mm, -60 mm, 74 mm], [120 mm, -8 mm, 57 mm], [78 mm, -8 mm, 57 mm]], d: 3.6 mm, bend: 4 mm)
+}
