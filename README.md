@@ -174,6 +174,8 @@ The board replaces the hand wiring above. The radio boards and the converter are
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/power_monitor_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 **Differences from the hand wiring.** A transistor protects the XIAO against a reversed battery. The XIAO and the LoRa board lie side by side, and D0 is not joined to the LoRa board, so **the D0 pin stays whole**. No mains voltage comes onto the board.
 
 **Ordering.** Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, and in [`fabrication`](hardware/pcb/fabrication) the Gerber files, parts list, placement file, schematic and assembly drawing. Order 2 layers, 1.6 mm, with a lead-free finish. The shop's part numbers are left empty, because we could not check them. Look at the maker's preview for each part's direction.
