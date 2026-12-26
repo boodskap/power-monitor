@@ -87,7 +87,7 @@ Prices were on the shops' pages in December 2026, with GST and without delivery.
 | Clamp SCT-013-**030**, 30 A, 1 V output ([Robocraze](https://www.robocraze.com/non-invasive-sct-013-30a-ac-sensor-split-core-current-transformer)) | 2 | 622 |
 | ADS1115 converter board ([Robocraze](https://robocraze.com/products/16-bit-i2c-4-channel-ads1115-module)) | 1 | 149 |
 | Vishay TEPT5700 light sensor, 5 mm ([Tanotis](https://www.tanotis.com/products/vishay-tept5700-phototransistor-570-nm-50-deg-100-mw-2-pins-t-1-3-4-5mm)) | 1 | 53 |
-| LiPo cell 103450, 3.7 V 1800 mAh, **with protection** ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 1 | 339 |
+| LiPo cell 103450, 3.7 V 1800 mAh, **with protection board, at most 50.5 mm long over everything** ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 1 | 339 |
 | TP4056 charger board with USB-C and protection ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)). Or our own [board with a temperature sensor](https://github.com/boodskap/lora-receiver/tree/main/hardware/battery-pack-pcb), which stops charging when the cell is too hot or cold. Nobody has made or tested that one yet | 1 | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 1 pair | 149 |
 | 3.5 mm screw terminals, 2-way | 4 | 60 est. |
@@ -99,6 +99,8 @@ Prices were on the shops' pages in December 2026, with GST and without delivery.
 | Foam tape, black double-sided tape, wire, heat-shrink, 2 cable ties | | 30 est. |
 | PETG filament | 80 g | 80 est. |
 | **Total** | | **about 3,700** |
+
+> **The battery cell's length:** ask the shop for it or measure it before you buy several: many are 51 to 54 mm and do not fit. Never press, bend or fold a cell to make it fit. If yours is longer, take type 103048 (48 x 30 x 10 mm, about 1500 mAh) or 103040 (40 x 30 x 10 mm, 1200 mAh), also with a protection board. The battery then lasts about a sixth or a third less.
 
 An electrician's visit is extra, and so is the optional [circuit board](#circuit-board), which replaces the perforated board and the loose parts. Without the three clamps, the converter and their small parts, a monitor for the whole house only costs about ₹2,400.
 
