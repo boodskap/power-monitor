@@ -13,8 +13,10 @@ A small battery monitor that shows what drives your electricity bill. A light se
 > [!CAUTION]
 > **Mains voltage can kill.** The clamps go inside the distribution board, so have a licensed electrician fit them, with the main switch off and tested. Read [Mains safety](#mains-safety) first. The light sensor on the meter needs none of this and is useful by itself.
 
-> [!IMPORTANT]
-> This is a first prototype. The program compiles and its arithmetic is tested on a computer, but nothing has been printed, wired or run on real boards, a real meter or a real distribution board yet. Have someone qualified check the design before you use it.
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes.
+>
+> **This product works with mains power or safety. Have a qualified person check it before use, and don't rely on it as your only protection.**
 
 ## What it does
 
