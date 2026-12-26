@@ -4,6 +4,10 @@ A small battery monitor that shows what drives your electricity bill. A light se
 
 ![Power monitor with its snap-out battery pack, three clamps and the meter's light sensor](docs/images/power_monitor.png)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 *The housing is 84 × 90 × 24 mm.*
 
 > [!CAUTION]
@@ -163,9 +167,7 @@ Use shielded two-core cable for the light sensor, up to about 2 m, with the shie
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#power-monitor).
 
 The board replaces the hand wiring above. The radio boards and the converter are the same bought ones, and the program does not change. The pictures of the radio boards are simplified, and the converter is left out: it goes on the row of ten pins.
 
